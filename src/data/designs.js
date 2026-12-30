@@ -1,4 +1,4 @@
-/* Lima arah desain. load() dipakai React.lazy agar kode dan CSS tiap desain dimuat terpisah. */
+/* Tujuh arah desain. load() dipakai React.lazy agar kode dan CSS tiap desain dimuat terpisah. */
 export const designs = [
   {
     slug: 'modern-editorial',
@@ -77,5 +77,18 @@ export const designs = [
     motion: 'Kalimat buram jadi tajam, huruf raksasa merenggang, foto membesar dan galeri menyamping saat digulir, warna latar berganti antarbagian',
     swatches: ['#0E0D0B', '#F2EDE3', '#C9AD7F'],
     load: () => import('../designs/Design06/index.jsx'),
+  },
+  {
+    slug: 'soft-glass',
+    number: '07',
+    name: 'Soft Glass',
+    summary: 'Ringan dan terang: panel kaca buram di atas foto sekolah dan cahaya aurora hijau-biru, satu keluarga huruf, sudut membulat.',
+    type: 'Plus Jakarta Sans',
+    palette: 'Hijau pucat, tinta hijau tua, aksen hijau daun, cahaya biru langit',
+    nav: 'Bilah kaca berbentuk kapsul yang melayang; di layar kecil menu turun sebagai lembar kaca',
+    hero: 'Nama sekolah besar di atas aurora yang bergerak pelan (React Bits SoftAurora), foto kampus dengan kartu kaca menumpang di tepinya',
+    motion: 'Kilau sekali lewat di nama sekolah (ShinyText), kartu keunggulan menyala mengikuti kursor (SpotlightCard), tombol jeda animasi',
+    swatches: ['#EDF3EF', '#10231B', '#1E6A4E', '#86BEE6'],
+    load: () => import('../designs/Design07/index.jsx'),
   },
 ];

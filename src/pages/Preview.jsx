@@ -18,8 +18,8 @@ const rows = [
 
 export default function Preview() {
   useDocumentMeta(
-    'Enam konsep desain website sekolah',
-    'Bandingkan enam arah visual website sekolah, lalu buka masing-masing desain secara terpisah.',
+    'Tujuh konsep desain website sekolah',
+    'Bandingkan tujuh arah visual website sekolah, lalu buka masing-masing desain secara terpisah.',
   );
 
   return (
@@ -32,9 +32,9 @@ export default function Preview() {
 
       <main className={s.wrap} id="konten">
         <section className={s.intro} aria-labelledby="judul">
-          <h1 id="judul">Enam konsep desain website sekolah</h1>
+          <h1 id="judul">Tujuh konsep desain website sekolah</h1>
           <p>
-            Keenam desain memakai isi, logo, dan foto yang sama. Yang berbeda adalah susunan halaman, tipografi,
+            Ketujuh desain memakai isi, logo, dan foto yang sama. Yang berbeda adalah susunan halaman, tipografi,
             warna, bentuk navigasi, dan cara bergeraknya. Buka satu per satu, lalu bandingkan lewat tabel di bawah.
           </p>
           <p className={s.note}>

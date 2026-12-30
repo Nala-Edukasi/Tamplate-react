@@ -1,7 +1,7 @@
 /*
-  DATA SEKOLAH (dipakai keenam desain)
+  DATA SEKOLAH (dipakai ketujuh desain)
   Setiap teks di dalam [kurung siku] adalah isian yang belum ada datanya.
-  Ganti di file ini saja, lalu hapus kurung sikunya: keenam desain ikut berubah.
+  Ganti di file ini saja, lalu hapus kurung sikunya: ketujuh desain ikut berubah.
   Jangan isi angka, akreditasi, prestasi, atau jadwal yang belum ada sumbernya.
 */
 const name = 'Sekolah Budi Pekerti'; // DATA CONTOH (fiktif), ganti dengan nama resmi
@@ -14,7 +14,7 @@ export const school = {
   city,
   tagline: `Sekolah ${level} di ${city}`,
   motto: '[Moto sekolah]',
-  // Tampil di footer keenam desain. Hapus bagian "Data contoh" setelah nama dan nomor asli terisi.
+  // Tampil di footer ketujuh desain. Hapus bagian "Data contoh" setelah nama dan nomor asli terisi.
   note: 'Data contoh: nama sekolah dan nomor telepon fiktif. Logo sementara: Nala Edukasi.',
   ppdbYear: '[Tahun ajaran]',
   intro: `${name} adalah sekolah ${level} di [kecamatan], ${city}. [Satu kalimat tentang murid yang dilayani dan tujuan sekolah.]`,
