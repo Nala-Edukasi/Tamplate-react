@@ -1,0 +1,67 @@
+/* Dasar bersama. Setiap desain mengatur warna, font, dan tata letaknya sendiri di CSS Module masing-masing. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; background: #FFFFFF; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+address { font-style: normal; }
+table { border-collapse: collapse; }
+
+:focus-visible { outline: 2px solid var(--focus, #1D4ED8); outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: none; }
+[id] { scroll-margin-top: var(--header-h, 80px); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute; left: 12px; top: -120px; z-index: 200;
+  padding: 12px 16px; border-radius: 4px;
+  background: var(--skip-bg, #111111); color: var(--skip-fg, #FFFFFF);
+  font: 600 15px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; text-decoration: none;
+}
+.skip-link:focus { top: 56px; }
+
+/* Muncul saat digulir: js (useReveal) hanya menyembunyikan elemen yang masih di bawah layar.
+   Tiap desain mengatur gerakannya lewat --reveal-from dan --wipe-from. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition: opacity .8s var(--reveal-ease, cubic-bezier(.2, .7, .2, 1)),
+                transform .8s var(--reveal-ease, cubic-bezier(.2, .7, .2, 1)),
+                clip-path 1.1s var(--reveal-ease, cubic-bezier(.2, .7, .2, 1));
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  [data-reveal].is-pending { opacity: 0; transform: var(--reveal-from, translateY(24px)); transition: none; }
+  [data-reveal="wipe"] { clip-path: inset(0); }
+  [data-reveal="wipe"].is-pending { opacity: 1; transform: none; clip-path: var(--wipe-from, inset(0 0 100% 0)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+/* Bilah pratinjau: alat bantu perbandingan, sengaja netral agar tidak mencampur identitas desain */
+.preview-bar {
+  position: relative; z-index: 60;
+  display: flex; align-items: center; gap: 4px 20px;
+  min-height: 44px; padding: 0 clamp(8px, 3vw, 24px);
+  background: #18181B; color: #F4F4F5;
+  font: 500 13px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.preview-bar a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px; color: inherit; text-decoration: none; }
+.preview-bar a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.preview-bar :focus-visible { outline-color: #FAFAFA; outline-offset: -2px; }
+.preview-bar__name { margin-right: auto; color: #A1A1AA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.preview-bar__nav { display: flex; gap: 12px; }
+@media (max-width: 640px) { .preview-bar__name { visibility: hidden; } }
+@media (max-width: 480px) { .preview-bar__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .preview-bar__nav a { min-width: 44px; justify-content: center; } }
+
+.design-loading { min-height: 80vh; display: grid; place-items: center; font: 500 15px system-ui, sans-serif; color: #52525B; }
